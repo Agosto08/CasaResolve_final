@@ -1,0 +1,7 @@
+/email_config.php
+/envios.log
+/email_envios.log
+/storage/password_resets.json
+
+# Configuração secreta da API de e-mail
+email_config.php

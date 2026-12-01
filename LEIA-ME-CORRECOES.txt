@@ -1,0 +1,18 @@
+CASARESOLVE — CORREÇÕES DE FLUXO E INTERFACE
+
+Esta versão corrige os fluxos de recuperação de senha e contratação sem executar, criar ou alterar tabelas/colunas do MySQL.
+
+1) Substitua os arquivos do projeto pelos desta versão.
+2) Preserve seu conexao.php se as credenciais locais forem diferentes.
+3) Não importe admin.sql nem atualizar_banco.sql para aplicar estas correções.
+4) A recuperação de senha grava tokens temporários em storage/password_resets.json, fora do banco. A pasta storage precisa ter permissão de escrita pelo PHP. O arquivo .htaccess bloqueia acesso HTTP direto.
+5) Configure email_config.php a partir de email_config.exemplo.php para enviar e-mails pela API Resend.
+6) A contratação consulta o preço somente se a coluna existir e monta o INSERT usando os campos presentes na tabela contratacoes. Se a tabela não existir, tenta registrar na tabela solicitacoes com os campos compatíveis. Nenhuma migração é executada.
+
+Testes realizados: verificação de sintaxe PHP em todos os arquivos .php (PHP 8.4). A validação final de execução depende do banco MySQL local e das estruturas já existentes nele.
+
+
+CORRECAO DO CADASTRO PROFISSIONAL
+- A conexao.php agora verifica e cria automaticamente as colunas plano_periodo e plano_status caso estejam ausentes.
+- Os valores demonstrativos dos planos aparecem no cadastro: mensal R$ 150,00 e anual R$ 1.500,00.
+- A migracao e feita ao abrir o sistema; nao e necessario criar outro banco.

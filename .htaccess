@@ -1,0 +1,4 @@
+# Protege configurações privadas, logs e tokens.
+<FilesMatch "^(email_config\.php|envios\.log|email_envios\.log|password_resets\.json|\.env)$">
+    Require all denied
+</FilesMatch>

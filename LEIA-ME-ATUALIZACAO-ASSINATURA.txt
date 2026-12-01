@@ -1,0 +1,23 @@
+CASARESOLVE — ATUALIZAÇÃO DE CHAT, PLANOS E PAGAMENTO DEMONSTRATIVO
+
+ALTERAÇÕES
+- Cadastro profissional direciona para a etapa de assinatura após criar a conta.
+- Planos mensal (R$ 150,00) e anual (R$ 1.500,00).
+- Métodos demonstrativos: Pix, cartão e boleto. Nenhuma cobrança real é feita e nenhum dado bancário real deve ser informado.
+- O resultado aprovado ativa a assinatura; o resultado recusado mantém a assinatura aguardando pagamento.
+- Pagamentos e vencimentos ficam registrados nas tabelas pagamentos_assinatura e assinaturas.
+- O chat fica disponível após o profissional aceitar o pedido, e o profissional tem botão para abrir a conversa no bloco de pedidos aceitos.
+- Os botões do cadastro e do painel foram padronizados.
+
+BANCO DE DADOS
+A conexão cria as tabelas automaticamente em instalações com permissão de ALTER/CREATE. Para atualizar manualmente, importe atualizar_assinaturas_pagamentos.sql no banco casaResolve pelo phpMyAdmin. Faça backup antes de executar scripts em bancos que já tenham dados.
+
+FLUXO
+1. Cadastre o profissional e escolha o plano.
+2. Selecione Pix, cartão ou boleto na tela de demonstração.
+3. Escolha simular aprovação ou recusa.
+4. Com aprovação, a assinatura é ativada e o sistema solicita a confirmação de e-mail.
+5. Após confirmar o e-mail, entre normalmente na área profissional.
+
+IMPORTANTE
+Este projeto não se conecta a bancos, adquirentes ou gateways. QR Code, boleto e cartão não são emitidos. O sistema apenas grava um resultado de teste no banco de dados.

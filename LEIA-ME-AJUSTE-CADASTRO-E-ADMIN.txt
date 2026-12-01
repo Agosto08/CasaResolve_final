@@ -1,0 +1,22 @@
+CASARESOLVE — AJUSTE DO CADASTRO PROFISSIONAL
+
+ALTERAÇÕES
+- O botão "Criar conta profissional" deixou de ocupar um bloco gigante.
+- O botão agora tem altura, largura, raio e ícone proporcionais.
+- Em telas pequenas, o botão ocupa a largura disponível para facilitar o toque.
+- Foi atualizada a versão do CSS no cadastro para evitar cache antigo.
+
+SOBRE O ACESSO ADMINISTRATIVO
+- Este ZIP não contém uma exportação dos registros do banco de dados.
+- A tabela administradores no SQL contém apenas a estrutura, não usuários cadastrados.
+- O sistema usa password_hash/password_verify; portanto, a senha existente não pode ser recuperada em texto.
+- O primeiro administrador é criado em admin_setup.php, informando nome, e-mail e senha.
+- Se já houver um administrador, use admin_login.php e a recuperação em esqueci_senha.php?tipo=admin.
+- Não compartilhe nem publique hashes ou senhas. Se perdeu o acesso, redefina a senha pelo fluxo de recuperação ou atualize-a de forma segura no banco usando password_hash() em PHP.
+
+INSTALAÇÃO
+1. Faça backup da pasta atual e do banco de dados.
+2. Extraia a pasta CasaResolve_Profissional deste ZIP.
+3. Preserve db_config.php, email_config.php e storage/ da instalação atual.
+4. Substitua os arquivos do projeto pelos arquivos atualizados.
+5. Atualize o navegador com Ctrl+F5.

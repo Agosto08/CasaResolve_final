@@ -1,0 +1,15 @@
+CASARESOLVE — ATUALIZAÇÃO COM GMAIL SMTP, ADMIN E BANCO CORRIGIDO
+
+1. Faça backup da pasta do site e exporte o banco atual pelo phpMyAdmin.
+2. Copie os arquivos desta pasta para a pasta atual do projeto no XAMPP,
+   substituindo os arquivos correspondentes.
+3. Confira db_config.php. No XAMPP padrão: 127.0.0.1, porta 3306, usuário root,
+   senha vazia e banco casaResolve.
+4. Inicie Apache e MySQL no XAMPP e abra o site. A conexão prepara as tabelas
+   ausentes automaticamente e preserva os dados existentes.
+5. Para instalação manual limpa, use instalar_banco.sql no phpMyAdmin.
+6. Configure email_config.php com Gmail e senha de app do Google.
+7. Para criar o primeiro administrador, abra admin_setup.php.
+
+A conexão não depende mais de importar primeiro uma estrutura SQL que não
+estava incluída no pacote. O arquivo LEIA-ME-BANCO.txt contém o passo a passo.

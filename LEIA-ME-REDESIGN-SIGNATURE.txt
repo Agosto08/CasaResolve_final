@@ -1,0 +1,9 @@
+CASARESOLVE — SIGNATURE EDITION
+
+Nova direção visual sofisticada: azul profundo, verde sálvia, marfim e cobre.
+Hero editorial, cartões com hierarquia visual, formulários e painéis consistentes,
+área administrativa refinada, responsividade e acessibilidade.
+
+A lógica PHP, formulários, links, autenticação e integração com o banco foram preservados.
+Nenhuma tabela do banco foi alterada. Faça backup e teste os fluxos no servidor real.
+Após instalar, limpe o cache com Ctrl + F5.

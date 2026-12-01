@@ -1,0 +1,68 @@
+CASARESOLVE — GUIA RÁPIDO DE E-MAIL E ADMINISTRADOR
+==================================================
+
+1) CONFIGURAR O E-MAIL DO GMAIL
+-------------------------------
+A integração deste projeto NÃO usa uma chave de API do Gmail. Ela usa Gmail
+SMTP com uma SENHA DE APP do Google. Não cole a senha normal da sua conta
+Google e não compartilhe a senha de app.
+
+Passos:
+1. Entre na conta Google que será usada para enviar mensagens.
+2. Ative a Verificação em duas etapas em Segurança da Conta Google.
+3. Gere uma Senha de app para o CasaResolve (Google Account > Segurança >
+   Verificação em duas etapas > Senhas de app; a opção pode não estar
+   disponível em algumas contas/organizações).
+4. Abra o arquivo email_config.php na pasta principal do projeto.
+5. Edite somente os valores indicados:
+   - smtp_user: seu endereço Gmail completo.
+   - smtp_password: a senha de app gerada pelo Google (16 caracteres).
+   - from_email: o mesmo Gmail.
+   - admin_email: e-mail que receberá avisos administrativos.
+   - base_url: endereço real do projeto.
+
+Exemplo (use seus próprios dados; não copie os marcadores):
+   'smtp_user' => 'seuemail@gmail.com',
+   'smtp_password' => 'SENHA_DE_APP_GERADA_NO_GOOGLE',
+   'from_email' => 'seuemail@gmail.com',
+   'admin_email' => 'seuemail@gmail.com',
+   'base_url' => 'http://localhost/CasaResolve_Profissional'
+
+A senha deve ficar apenas no servidor, dentro de email_config.php. O .htaccess
+deste projeto bloqueia o acesso HTTP direto a esse arquivo. Não coloque a
+senha no HTML, JavaScript, repositório público ou em mensagens.
+
+2) CRIAR E ACESSAR O ADMINISTRADOR
+----------------------------------
+1. Inicie Apache e MySQL no XAMPP.
+2. Importe/execute instalar_banco.sql no phpMyAdmin e confira db_config.php.
+3. Coloque a pasta do projeto em htdocs.
+4. Abra:
+   http://localhost/CasaResolve_Profissional/admin_setup.php
+5. Cadastre nome, e-mail e uma senha forte (mínimo 8 caracteres).
+6. Após o cadastro, o sistema abre o painel. Para entrar depois, acesse:
+   http://localhost/CasaResolve_Profissional/admin_login.php
+7. Use o e-mail e a senha que você cadastrou. O painel fica em admin.php.
+
+IMPORTANTE: admin_setup.php só permite criar o primeiro administrador enquanto
+a tabela administradores está vazia. Depois de criar a conta, remova ou renomeie
+admin_setup.php no servidor. Não compartilhe credenciais nem deixe a instalação
+aberta em produção.
+
+Se já existir administrador, admin_setup.php redireciona para admin_login.php.
+Se você não criou a conta ainda e a tabela já contém um administrador, não
+tente contornar a proteção: use a recuperação de senha ou peça ao responsável
+pelo banco para verificar o acesso.
+
+3) FOTOS DOS PROFISSIONAIS
+--------------------------
+As fotos cadastradas em Minha conta > Editar perfil são exibidas nos cards da
+página profissionais.php. O card usa object-fit: contain para mostrar a imagem
+inteira sem cortar o topo/cabeça. Fotos antigas sem arquivo válido mostram a
+inicial do nome como alternativa.
+
+4) PUBLICAÇÃO
+-------------
+Em hospedagem, altere base_url para o domínio HTTPS real, use credenciais
+privadas no servidor e mantenha backups do banco. Nunca envie email_config.php
+com credenciais reais para terceiros.

@@ -1,0 +1,12 @@
+Atualização CasaResolve — chat, planos e pagamentos demonstrativos
+
+1. O cadastro profissional oferece plano mensal e anual.
+2. Após o cadastro, o profissional vai para assinatura.php e escolhe Pix, cartão ou boleto em modo demonstrativo.
+3. O pagamento pode ser simulado como aprovado ou recusado. Nenhuma cobrança real é feita e nenhum dado bancário real deve ser informado.
+4. Com aprovação, a assinatura é ativada e o período de vencimento é registrado.
+5. O banco mantém planos, assinaturas e histórico de pagamentos nas tabelas planos, assinaturas e pagamentos_assinatura.
+6. Chat: chat.php?contratacao_id=ID. O usuário precisa ser participante da contratação e o profissional precisa ter aceitado o pedido.
+7. Depois de aceitar, o profissional encontra o botão “Conversar com cliente” na área “Pedidos aceitos”. O cliente abre a conversa pelo painel dele.
+8. O cadastro e os botões principais receberam ajustes de tamanho e alinhamento.
+
+Para atualizar manualmente um banco existente, importe atualizar_assinaturas_pagamentos.sql no phpMyAdmin, selecionando casaResolve. A conexão também cria as tabelas automaticamente se o usuário MySQL tiver permissão.

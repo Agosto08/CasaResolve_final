@@ -1,0 +1,12 @@
+CASARESOLVE — REDESIGN VISUAL 2
+
+- Revisao ampla da identidade visual e da hierarquia tipografica.
+- Padronizacao de cabecalho, navegacao, botoes, campos, cartoes e alertas.
+- Reorganizacao responsiva da pagina inicial, categorias e etapas.
+- Melhorias visuais para cadastro, login, listagem, perfil, contratacao,
+  chat e paineis de cliente/profissional.
+- Redesign separado da area administrativa.
+- Mantidos os arquivos PHP, rotas, consultas, formularios e scripts existentes.
+- Nenhuma alteracao no banco de dados.
+
+Observacao: testar os fluxos com o banco e servidor reais apos a instalacao.

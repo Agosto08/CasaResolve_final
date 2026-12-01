@@ -1,0 +1,36 @@
+CASARESOLVE — CONEXÃO E BANCO DE DADOS (CORRIGIDO)
+
+O projeto agora usa db_config.php para as credenciais MySQL. No XAMPP padrão,
+os valores já vêm configurados: host 127.0.0.1, porta 3306, usuário root,
+senha vazia e banco casaResolve.
+
+INSTALAÇÃO LOCAL (XAMPP)
+1. Abra o XAMPP Control Panel.
+2. Inicie Apache e MySQL (os dois precisam estar verdes).
+3. Abra http://localhost/CasaResolve_Profissional/.
+4. A conexão cria o banco casaResolve se ele não existir e prepara as tabelas
+   principais e auxiliares automaticamente, sem apagar tabelas existentes.
+5. Se o MySQL tiver senha ou outra porta, edite db_config.php.
+6. Para uma instalação manual/limpa, também existe instalar_banco.sql. No
+   phpMyAdmin, importe esse arquivo. Faça backup antes se já houver dados.
+
+TABELAS PREPARADAS
+- clientes
+- profissionais
+- contratacoes
+- solicitacoes (compatibilidade com a tela antiga)
+- administradores
+- verificacoes_email
+- mensagens_chat
+- planos
+- assinaturas
+- pagamentos_assinatura
+
+IMPORTANTE
+- Não apague o banco antigo para tentar corrigir a conexão.
+- O arquivo conexao.php não recria nem apaga cadastros: só cria tabelas ausentes
+  e acrescenta colunas ausentes.
+- Se aparecer a página de falha de conexão, leia o detalhe técnico e confira
+  db_config.php e o status do MySQL no XAMPP.
+- Em hospedagem, substitua host, usuário, senha, nome do banco e porta pelos
+  dados fornecidos pelo serviço de hospedagem.

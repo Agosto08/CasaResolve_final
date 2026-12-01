@@ -1,0 +1,33 @@
+CASARESOLVE — REFINAMENTO VISUAL E ORGANIZAÇÃO
+
+O que foi atualizado:
+- Refinamento global do CSS das páginas públicas, formulários, listagens,
+  contratação, perfis e painéis de cliente/profissional.
+- Refinamento do painel administrativo em folha de estilos própria.
+- Padronização de cores, tipografia, cartões, formulários, botões, estados
+  de foco, sombras, bordas, espaçamentos e interações.
+- Fundos com profundidade visual, detalhes decorativos e efeitos discretos
+  para reduzir a aparência estática das páginas.
+- Melhorias responsivas para telas menores e navegação móvel.
+- Ajuste de proporção das imagens de marca e avatares com object-fit: contain
+  ou cover conforme o tipo de imagem.
+- Menu móvel com type="button" e atualização do atributo aria-expanded.
+- Inclusão de .editorconfig para padronizar indentação (4 espaços), UTF-8
+  e finais de linha nos arquivos do projeto.
+- Remoção do marcador vazio img/.gitkeep, redundante porque a pasta já contém
+  imagens utilizadas pelo site.
+
+Preservado:
+- Arquivos PHP e fluxos de autenticação/contratação existentes.
+- Configurações de conexão e estrutura do banco de dados.
+- Scripts SQL, arquivos de configuração, imagens, regras .htaccess e
+  documentação que pode ser necessária para instalação/manutenção.
+
+Validação executada:
+- Todos os arquivos PHP passaram na verificação sintática `php -l`.
+- Folhas CSS verificadas com contagem de chaves balanceada.
+- Links locais para arquivos PHP e âncoras internas revisados.
+
+Observação:
+A validação sintática e a revisão estática não substituem um teste integrado
+no servidor com o banco de dados real e contas de cliente/profissional/admin.

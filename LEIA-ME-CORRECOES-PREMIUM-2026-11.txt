@@ -1,0 +1,10 @@
+CASARESOLVE SIGNATURE EDITION PREMIUM — AJUSTES
+
+- O link de recuperação agora é enviado também como botão clicável em HTML.
+- O endereço base continua configurado em email_config.php; no XAMPP use http://localhost/CasaResolve_Profissional. Se renomear a pasta, ajuste base_url para refletir o novo nome.
+- A redefinição mantém token de uso único e validade de 1 hora.
+- A tela de redefinição foi centralizada e os campos alinhados.
+- As imagens das categorias não recebem mais zoom agressivo e priorizam o topo para evitar cortar as cabeças.
+- O cadastro do primeiro administrador continua em admin_setup.php; depois use admin_login.php. A página de setup só funciona quando não há administrador cadastrado.
+
+IMPORTANTE: email_config.php foi preservado exatamente como estava no ZIP de origem. Confira nele seus dados reais de envio e mantenha base_url com o caminho correto da pasta. Não compartilhe senhas nem chaves.

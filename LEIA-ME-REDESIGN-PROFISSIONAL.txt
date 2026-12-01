@@ -1,0 +1,24 @@
+CASARESOLVE — REDESIGN PROFISSIONAL
+
+O QUE FOI ALTERADO
+- style.css foi refeito como um sistema visual único para as páginas públicas, cadastros, logins, perfis, contratação, chat e painéis de cliente/profissional.
+- admin.css foi refeito para combinar com a identidade visual do restante da plataforma.
+- Os blocos <style> locais das páginas PHP foram removidos para evitar que cada página sobrescreva o CSS global e fique visualmente diferente.
+- Os links de CSS receberam uma versão na URL para evitar que o navegador continue exibindo arquivos antigos em cache.
+- Foram incluídos estados de foco, hover, botões, campos, cartões, tabelas, avisos e layouts responsivos.
+- O erro de conexão do banco passou a carregar o CSS global.
+
+PRESERVAÇÃO
+- Não foram alteradas as tabelas nem executados comandos de migração no banco de dados nesta etapa.
+- Os arquivos PHP de autenticação, cadastro, contratação, chat e administração foram preservados; as mudanças nos PHP foram limitadas à remoção dos estilos locais e à atualização dos links de CSS.
+- Imagens, configurações e diretório storage foram mantidos.
+
+INSTALAÇÃO
+1. Faça backup da pasta atual do CasaResolve.
+2. Extraia a pasta CasaResolve_Profissional deste ZIP.
+3. Envie/substitua os arquivos no servidor mantendo db_config.php, email_config.php e o diretório storage com suas configurações/dados atuais.
+4. Abra o site e atualize com Ctrl + F5 para recarregar o CSS.
+5. Confira as páginas em desktop e celular.
+
+OBSERVAÇÃO
+A validação realizada nesta entrega inclui análise sintática de todos os arquivos PHP e parsing dos dois CSS. O teste visual e funcional completo deve ser feito no ambiente de hospedagem com o banco e as configurações reais.

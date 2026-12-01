@@ -1,0 +1,19 @@
+CASARESOLVE - ATUALIZAÇÃO
+
+O que foi ajustado:
+- Preparação automática da tabela administradores, evitando falha quando ela ainda não existe.
+- Inclusão automática das colunas preco (profissionais) e foto_perfil (clientes/profissionais), quando as tabelas principais já existem.
+- Tratamento de erros no cadastro de profissional para evitar tela de erro fatal e registrar detalhes no log do PHP.
+- Logo da barra superior reduzida na tela de contratação.
+- Edição de perfil com envio de foto JPG, PNG ou WEBP de até 3 MB para clientes e profissionais.
+
+INSTALAÇÃO:
+1. Faça backup da pasta e do banco antes de substituir os arquivos.
+2. Envie a pasta CasaResolve_Profissional para o servidor/XAMPP, substituindo os arquivos antigos.
+3. Confirme em conexao.php as credenciais do MySQL.
+4. A aplicação tenta criar a tabela administradores e adicionar as colunas necessárias automaticamente. As tabelas principais clientes, profissionais e contratacoes precisam existir.
+5. Se preferir, selecione o banco casaResolve no phpMyAdmin e execute atualizar_banco.sql. Execute admin.sql apenas se desejar criar a tabela de administradores manualmente (não é mais obrigatório).
+6. Garanta permissão de escrita na pasta storage/perfis para que o upload de fotos funcione.
+7. Acesse admin_setup.php para criar o primeiro administrador, caso ainda não exista, ou admin_login.php se já houver.
+
+SEGURANÇA: o primeiro administrador é criado em admin_setup.php; a página bloqueia novos cadastros após a criação.

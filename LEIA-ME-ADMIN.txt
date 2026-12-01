@@ -1,0 +1,26 @@
+CASARESOLVE — PAINEL ADMINISTRATIVO
+
+ACESSO
+1. Abra phpMyAdmin e confirme que o banco casaResolve está selecionado/criado e que as tabelas principais do projeto já existem.
+2. Acesse http://localhost/NOME_DA_PASTA/admin_setup.php.
+3. Crie o primeiro administrador com seu próprio e-mail e uma senha forte (mínimo 8 caracteres).
+4. Depois, entre em admin_login.php. A criação inicial é bloqueada automaticamente quando já existe um administrador.
+
+RECURSOS
+- Dashboard com totais de clientes, profissionais, solicitações e administradores.
+- Gráficos de solicitações por período e status.
+- Consulta dos clientes e quantidade de pedidos; exclusão protegida por token CSRF.
+- Consulta dos profissionais, serviços, contato e plano mensal/anual.
+- Cadastro e remoção de outros administradores; o administrador logado não pode remover a si mesmo e o último administrador não pode ser removido.
+- Recuperação de senha por e-mail para administradores usando Resend.
+
+PLANOS
+- Mensal: R$ 150,00.
+- Anual: R$ 1.500,00.
+- A plataforma não processa pagamentos. A negociação do serviço e pagamento ocorre diretamente entre cliente e profissional pelo chat.
+
+SEGURANÇA
+- Faça backup do banco antes de operações administrativas.
+- Não compartilhe a senha do administrador nem a chave Resend.
+- email_config.php não deve ser publicado.
+- A página admin_setup.php só cria a primeira conta quando a tabela está vazia.

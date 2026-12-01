@@ -1,0 +1,32 @@
+CASARESOLVE — CONFIGURAR VERIFICAÇÃO DE E-MAIL COM GMAIL
+
+Agora o projeto usa Gmail SMTP. Você NÃO precisa de Resend, domínio próprio ou chave de API.
+Você precisa do endereço Gmail e de uma SENHA DE APP do Google (uma senha especial de 16 caracteres).
+
+1) Entre na conta Google que será usada para enviar os e-mails.
+2) Ative a Verificação em duas etapas em https://myaccount.google.com/security
+3) Acesse https://myaccount.google.com/apppasswords
+4) Gere uma senha de app. Dê um nome como CasaResolve. O Google mostrará uma senha de 16 caracteres.
+5) Abra email_config.php e preencha:
+   smtp_user     = seu Gmail completo
+   smtp_password = senha de app de 16 caracteres (pode colar sem espaços)
+   from_email    = o mesmo Gmail usado em smtp_user
+   admin_email   = e-mail que receberá avisos administrativos
+   base_url      = endereço correto do site
+
+IMPORTANTE:
+- Não use a senha normal do Gmail.
+- Não compartilhe a senha de app e não envie o arquivo email_config.php ao GitHub.
+- A opção Senhas de app pode não aparecer em contas escolares/Google Workspace, contas com políticas de segurança restritas ou sem verificação em duas etapas.
+- Em localhost, use http://localhost/CasaResolve_Profissional (ajuste se o nome da pasta for diferente).
+- No site publicado, troque base_url pela URL pública, por exemplo https://seudominio.com.br.
+- O computador/servidor precisa permitir conexão de saída na porta 587 e ter suporte TLS no PHP.
+
+COMO TESTAR:
+1) Salve email_config.php.
+2) Cadastre uma conta com um endereço de e-mail ao qual você tenha acesso.
+3) Confira Caixa de entrada, Spam e Lixeira.
+4) Clique em Confirmar meu e-mail. O link expira em 24 horas.
+5) Se não chegar, confira os dados do Gmail, senha de app, extensão OpenSSL do PHP e firewall da rede.
+
+O sistema envia e-mail de confirmação para clientes e profissionais e também usa o mesmo SMTP nos avisos e redefinição de senha.

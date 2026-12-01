@@ -1,0 +1,22 @@
+CASARESOLVE — VERSÃO REDESENHADA
+
+1) Faça backup do banco casaResolve e da pasta antiga antes de substituir os arquivos.
+2) Copie o conteúdo desta pasta para htdocs/casa-resolve (ou a pasta que você utiliza).
+3) Mantenha as configurações locais do MySQL em conexao.php se forem diferentes das configurações padrão do XAMPP.
+4) No phpMyAdmin, selecione o banco existente casaResolve e execute admin.sql. Esse arquivo cria a tabela administradores se ela ainda não existir.
+5) Se precisar aplicar os campos adicionais, execute atualizar_banco.sql: a versão corrigida verifica cada coluna antes de criá-la e pode ser executada novamente sem gerar erro de coluna duplicada.
+6) Acesse /admin_setup.php para criar o primeiro administrador e depois /admin_login.php para entrar no painel.
+7) Acesse /index.php para visualizar o novo site.
+
+O painel inclui dashboard com indicadores e gráficos, gestão de clientes (com confirmação de exclusão), e cadastro/remoção de administradores.
+
+FLUXO DE COBRANÇA
+O preço cadastrado pelo profissional agora é tratado como valor por hora. Na contratação, o cliente escolhe a duração estimada e vê uma estimativa (valor/hora x horas). O pedido é salvo como pendente e não abre pagamento. O link de pagamento só aparece depois que o profissional confirma o pedido. O valor estimado fica sujeito à avaliação/combinação final entre as partes.
+
+ENDEREÇO
+O formulário de contratação já solicita o endereço do atendimento e o pedido é salvo com esse endereço.
+
+OBSERVAÇÕES
+- A tela de pagamento/Pix do projeto é demonstrativa; não representa integração com gateway ou cobrança real.
+- Revise os dados de conexão e teste em ambiente local antes de publicar.
+- Não apague tabelas existentes nem a coluna profissionais.preco.

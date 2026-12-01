@@ -1,0 +1,11 @@
+<?php
+require_once "conexao.php";
+$r=$conexao->query("SELECT COUNT(*) total FROM administradores"); if (!$r) { http_response_code(500); exit("Não foi possível consultar os administradores. Verifique a conexão com o banco."); } $qtd=(int)$r->fetch_assoc()["total"];
+if($qtd>0){header("Location: admin_login.php");exit;}
+$erro="";
+if($_SERVER["REQUEST_METHOD"]==="POST"){
+$nome=trim($_POST["nome"]??"");$email=trim($_POST["email"]??"");$senha=$_POST["senha"]??"";
+if(!$nome||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($senha)<8)$erro="Preencha os campos e use uma senha com pelo menos 8 caracteres.";
+else{$hash=password_hash($senha,PASSWORD_DEFAULT);$st=$conexao->prepare("INSERT INTO administradores(nome,email,senha) VALUES(?,?,?)");$st->bind_param("sss",$nome,$email,$hash);if($st && $st->execute()){session_regenerate_id(true); $_SESSION["admin_id"]=(int)$st->insert_id; $_SESSION["admin_nome"]=$nome; header("Location: admin.php");exit;}else{error_log("CasaResolve admin setup: ".$conexao->error); $erro="Não foi possível criar o administrador. Verifique se o e-mail já está cadastrado e se o banco está atualizado.";}}
+}
+?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Configurar administrador | CasaResolve</title><link rel="stylesheet" href="admin.css?v=20261117-signature"></head><body class="login-body"><main class="login-card"><a class="brand login-brand" href="index.php"><img src="img/logo_projeto.png" alt="CasaResolve"></a><span class="eyebrow">PRIMEIRO ACESSO</span><h1>Criar administrador principal</h1><p>Esta página só funciona enquanto não existir nenhum administrador cadastrado.</p><?php if($erro): ?><div class="notice error"><?= htmlspecialchars($erro) ?></div><?php endif; ?><form method="post" class="admin-form"><label>Nome<input name="nome" required></label><label>E-mail<input type="email" name="email" required></label><label>Senha (mínimo 8 caracteres)<input type="password" name="senha" minlength="8" required></label><button class="btn-primary">Criar acesso</button></form></main></body></html>

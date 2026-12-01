@@ -1,0 +1,11 @@
+CASARESOLVE — E-MAILS ADMINISTRATIVOS PELO GMAIL
+
+Os avisos de novas contratações são enviados pelo mesmo Gmail SMTP usado na confirmação de e-mail.
+
+Configure em email_config.php:
+- smtp_user: endereço Gmail remetente;
+- smtp_password: senha de app Google de 16 caracteres;
+- from_email: o mesmo Gmail remetente;
+- admin_email: endereço que receberá os avisos do site.
+
+A senha de app é criada em https://myaccount.google.com/apppasswords depois de ativar a verificação em duas etapas. Não use sua senha normal do Gmail. Consulte LEIA-ME-EMAIL-VERIFICACAO.txt para o passo a passo.
